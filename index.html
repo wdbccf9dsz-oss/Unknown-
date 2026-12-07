@@ -1,1 +1,442 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Question</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  color: #f4eee4;
+  background: radial-gradient(circle at top, #202b48, #090b16 75%);
+  font-family: Georgia, serif;
+}
+
+.screen {
+  display: none;
+  width: min(900px, 100%);
+  min-height: 600px;
+  padding: 35px 22px;
+  border: 2px solid #e52b3f;
+  border-radius: 18px;
+  background: rgba(8,10,19,.95);
+  box-shadow: 0 15px 50px #0008;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.eyebrow {
+  color: #8db8ef;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font: bold 12px Arial;
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 55px);
+  line-height: 1.15;
+  text-shadow: 3px 3px #e52b3f66;
+}
+
+.sub {
+  max-width: 550px;
+  color: #d3d5df;
+  font: 16px/1.7 Arial;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+button {
+  padding: 13px 35px;
+  border: 2px solid #e52b3f;
+  border-radius: 30px;
+  background: #e52b3f;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #bd1d31;
+}
+
+.secondary {
+  background: transparent;
+  border-color: #a9b8d4;
+}
+
+.note, .small {
+  color: #aab4c8;
+  font: 13px/1.5 Arial;
+  margin-top: 25px;
+}
+
+.message {
+  max-width: 700px;
+  max-height: 55vh;
+  overflow-y: auto;
+  white-space: pre-line;
+  text-align: left;
+  font: 16px/1.85 Georgia;
+}
+
+.wait {
+  color: #8db8ef;
+  font: 14px Arial;
+  margin-top: 20px;
+}
+
+.gallery {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.frame {
+  grid-column: span 2;
+  padding: 7px;
+  border: 3px solid #e52b3f;
+  background: #171a28;
+  box-shadow: 5px 5px #e52b3f44;
+}
+
+.frame:nth-child(4),
+.frame:nth-child(5) {
+  grid-column: span 3;
+}
+
+.frame img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.frame figcaption {
+  padding: 7px;
+  font: 12px Arial;
+  color: #cbd4e6;
+}
+
+.poster {
+  width: min(520px, 100%);
+  max-height: 55vh;
+  object-fit: contain;
+  border: 5px solid #e52b3f;
+  margin: 20px auto;
+}
+
+@media(max-width:600px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .frame,
+  .frame:nth-child(4),
+  .frame:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .frame img {
+    height: 150px;
+  }
+
+  .frame:last-child {
+    grid-column: span 2;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC FILES -->
+<audio id="openingMusic" src="JackieBrown.mp3" loop></audio>
+<audio id="blessedMusic" src="Blessed.mp3" loop></audio>
+<audio id="cricketSound" src="cricket.mp3"></audio>
+
+<!-- OPENING SCREEN -->
+<section id="start" class="screen active">
+
+  <div class="eyebrow">A little question</div>
+
+  <h1>What option are we picking? Choose wisely.</h1>
+
+  <p class="sub">
+    Take a moment. There is no need to rush this one.
+  </p>
+
+  <div class="buttons">
+    <button id="yesButton">YES</button>
+    <button id="noButton" class="secondary">NO</button>
+  </div>
+
+  <p class="note">
+    Press a button to start the music.
+  </p>
+
+</section>
+
+<!-- NO SCREEN -->
+<section id="noScreen" class="screen">
+
+  <div class="eyebrow">Before you go...</div>
+
+  <h1>Some things are left unsaid.</h1>
+
+  <div class="message">
+Sometimes I tend to catch feelings the more I try to draw myself near you, but the more I try, the more I feel pushed away, and I’m left guessing what went wrong.
+
+I find myself questioning whether I’ve done something differently or whether my presence has simply become something you no longer want around.
+
+It’s tiring trying to understand where I stand with someone when their actions leave me with more questions than answers.
+
+Sometimes, I wish people understood that even the smallest changes in how they treat you can leave you overthinking things you never thought you’d have to question.
+
+But perhaps that’s just how things go sometimes. You can’t force closeness, and you can’t keep reaching for someone who keeps creating distance.
+
+However, despite all the unanswered questions, there’s something I’ve been meaning to ask you.
+
+So, let’s put the guessing aside for a moment.
+
+Would you give us a chance to create something different, something worth choosing, together?
+  </div>
+
+  <p id="waitText" class="wait">
+    The next buttons will appear in 5:00.
+  </p>
+
+  <div id="waitButtons" class="buttons" hidden>
+    <button id="retryButton">Retry</button>
+    <button id="backButton" class="secondary">Back</button>
+  </div>
+
+</section>
+
+<!-- YES SCREEN -->
+<section id="yesScreen" class="screen">
+
+  <div class="eyebrow">A different kind of chapter</div>
+
+  <h1>Well... look what you chose.</h1>
+
+  <p class="sub">A little something for the Spider-Man fan.</p>
+
+  <div class="gallery">
+
+    <figure class="frame">
+      <img src="IMG_2984.jpeg" alt="Spider-Man 1">
+      <figcaption>Panel 01</figcaption>
+    </figure>
+
+    <figure class="frame">
+      <img src="IMG_2985.jpeg" alt="Spider-Man 2">
+      <figcaption>Panel 02</figcaption>
+    </figure>
+
+    <figure class="frame">
+      <img src="IMG_2986.jpeg" alt="Spider-Man 3">
+      <figcaption>Panel 03</figcaption>
+    </figure>
+
+    <figure class="frame">
+      <img src="IMG_2987.jpeg" alt="Spider-Man 4">
+      <figcaption>Panel 04</figcaption>
+    </figure>
+
+    <figure class="frame">
+      <img src="IMG_2988.jpeg" alt="Spider-Man 5">
+      <figcaption>Panel 05</figcaption>
+    </figure>
+
+  </div>
+
+  <div class="buttons">
+    <button id="homeFromYes" class="secondary">
+      Back to beginning
+    </button>
+  </div>
+
+</section>
+
+<!-- POSTER SCREEN -->
+<section id="posterScreen" class="screen">
+
+  <div class="eyebrow">One last thing</div>
+
+  <h1>I'd be blessed.</h1>
+
+  <img src="Poster.jpeg" class="poster" alt="Prom poster">
+
+  <p class="small">
+    Add your chosen short lyric excerpt here.
+  </p>
+
+  <div class="buttons">
+    <button id="homeFromPoster" class="secondary">
+      Back to beginning
+    </button>
+  </div>
+
+</section>
+
+<script>
+
+const openingMusic = document.getElementById("openingMusic");
+const blessedMusic = document.getElementById("blessedMusic");
+const cricketSound = document.getElementById("cricketSound");
+
+let waitTimer;
+let countdownTimer;
+let remainingSeconds = 300;
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+}
+
+function stopAudio(audio) {
+  audio.pause();
+  audio.currentTime = 0;
+}
+
+function startOpeningMusic() {
+  openingMusic.volume = 0.75;
+
+  openingMusic.play().catch(() => {
+    console.log("Music needs a user interaction to play.");
+  });
+}
+
+function resetWait() {
+  clearTimeout(waitTimer);
+  clearInterval(countdownTimer);
+
+  remainingSeconds = 300;
+
+  document.getElementById("waitButtons").hidden = true;
+  document.getElementById("waitText").hidden = false;
+  document.getElementById("waitText").textContent =
+    "The next buttons will appear in 5:00.";
+}
+
+function beginWait() {
+  resetWait();
+
+  const waitText = document.getElementById("waitText");
+
+  countdownTimer = setInterval(() => {
+    remainingSeconds--;
+
+    const minutes = Math.floor(remainingSeconds / 60);
+    const seconds = remainingSeconds % 60;
+
+    waitText.textContent =
+      `The next buttons will appear in ${minutes}:${String(seconds).padStart(2, "0")}.`;
+
+    if (remainingSeconds <= 0) {
+      clearInterval(countdownTimer);
+    }
+
+  }, 1000);
+
+  waitTimer = setTimeout(() => {
+    waitText.hidden = true;
+    document.getElementById("waitButtons").hidden = false;
+  }, 300000);
+}
+
+// YES BUTTON
+document.getElementById("yesButton").addEventListener("click", () => {
+
+  stopAudio(openingMusic);
+  stopAudio(blessedMusic);
+
+  cricketSound.currentTime = 0;
+  cricketSound.play().catch(() => {});
+
+  showScreen("yesScreen");
+
+});
+
+// NO BUTTON
+document.getElementById("noButton").addEventListener("click", () => {
+
+  startOpeningMusic();
+
+  showScreen("noScreen");
+
+  beginWait();
+
+});
+
+// RETRY BUTTON
+document.getElementById("retryButton").addEventListener("click", () => {
+
+  resetWait();
+  showScreen("start");
+
+  // Jackie Brown keeps playing.
+
+});
+
+// BACK BUTTON
+document.getElementById("backButton").addEventListener("click", () => {
+
+  resetWait();
+  showScreen("start");
+
+  // Jackie Brown keeps playing.
+
+});
+
+// BACK FROM YES
+document.getElementById("homeFromYes").addEventListener("click", () => {
+
+  stopAudio(cricketSound);
+
+  showScreen("start");
+  startOpeningMusic();
+
+});
+
+// BACK FROM POSTER
+document.getElementById("homeFromPoster").addEventListener("click", () => {
+
+  stopAudio(blessedMusic);
+
+  showScreen("start");
+  startOpeningMusic();
+
+});
+
+</script>
+
+</body>
+</html>
